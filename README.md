@@ -1,16 +1,50 @@
-# React + Vite
+# Nexus Hardware · Tienda de piezas de PC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda en línea de componentes de computadora con catálogo, carrito, armador de PC, rastreo de pedidos, facturación y panel de administración.
 
-Currently, two official plugins are available:
+**Demo:** https://maresdevops.github.io/sistema-piezas/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- **Catálogo y detalle de producto**, con reseñas y calificaciones de los usuarios.
+- **Carrito y checkout**, con pedidos guardados en Firestore.
+- **Armador de PC:** elige una pieza por categoría y arma tu equipo.
+- **Rastreo de pedidos** por código, con historial de estatus.
+- **Mis compras y facturación:** captura de datos fiscales (RFC, régimen, uso de CFDI).
+- **Autenticación** con Firebase Auth y roles de usuario y administrador.
+- **Panel de administración:** dashboard con gráficas (Recharts) y gestión de productos, pedidos y usuarios.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+React 19 · Vite · React Router · Tailwind CSS 4 · Firebase (Auth y Firestore) · Recharts · lucide-react
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Rutas principales
+
+| Ruta | Descripción |
+| --- | --- |
+| `/` | Catálogo |
+| `/producto/:id` | Detalle del producto |
+| `/builder` | Armador de PC |
+| `/rastreo` | Rastreo de pedidos |
+| `/mis-compras` | Historial de compras |
+| `/facturacion` | Datos de facturación |
+| `/admin` | Panel de administración (productos, pedidos y usuarios) |
+
+## Cómo ejecutarlo
+
+```bash
+npm install
+npm run dev
+```
+
+Otros comandos:
+
+- `npm run build`: genera la versión de producción en `dist/`.
+- `npm run deploy`: publica `dist/` en GitHub Pages.
+- `npm run deploy:firebase`: publica en Firebase Hosting.
+
+La configuración de Firebase está en `src/firebase.js`.
+
+---
+
+Desarrollado por [Jorge Mares](https://maresdevops.github.io).
